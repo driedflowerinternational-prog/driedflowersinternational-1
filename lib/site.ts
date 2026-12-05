@@ -33,7 +33,7 @@ export function initSite(): void {
   ];
   const HERO = ["blue-pine","lotus-pod","shola-hard-rose","curly-ting-ting-red","palm-sun-spear","lata-ball-natural","cedar-rose"];
   const SIGNATURE = ["blue-pine","browny-arrow","palm-spear","lotus-pod","shola-protea","golden-stick-roll","jacaranda-petal","curly-ting-ting-yellow","cedar-rose","lata-ball-stripe-natural"];
-  const EMAIL = "info@shapremexim.com";
+  const EMAIL = "info@driedflowersintl.com";
   const byId: Record<string, Product> = Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
   PRODUCTS.forEach(p=>(p.aliases||[]).forEach(a=>byId[a]=p));
   const colById: Record<string, Collection> = Object.fromEntries(COLS.map(c=>[c.id,c]));

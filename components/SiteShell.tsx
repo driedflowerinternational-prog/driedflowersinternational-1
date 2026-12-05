@@ -126,7 +126,7 @@ export default function SiteShell() {
               <ul>
                 <li>+91 98310 19188</li>
                 <li><a href={WA_HREF} target="_blank" rel="noopener">+91 93303 55214 (WhatsApp)</a></li>
-                <li>info@shapremexim.com</li>
+                <li>info@driedflowersintl.com</li>
                 <li>226, Badu Road, Nirala Garden, Digberia, Madhyamgram, Kolkata 700128</li>
                 <li><a href="https://www.instagram.com/shapremexim" target="_blank" rel="noopener">Instagram ↗</a></li>
               </ul>
