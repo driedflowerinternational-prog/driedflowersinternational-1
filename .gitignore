@@ -4,4 +4,7 @@ out
 coverage
 .DS_Store
 *.tsbuildinfo
+next-env.d.ts
 Dried_Flower_International (8).html
+# original static export, kept locally as the reference for this Next.js port
+Dried_Flower_International_Website/

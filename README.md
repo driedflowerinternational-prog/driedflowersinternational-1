@@ -1,18 +1,34 @@
 # Dried Flower International
 
-Next.js App Router storefront for Dried Flower International.
+Website for Dried Flower International (Kolkata, since 1997), built with Next.js (App Router) and TypeScript.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm start          # serve the production build
+npm run typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Use `npm run typecheck` and `npm run build` to validate a production build.
+## Structure
 
-## Storefront
+| Path | What it is |
+| --- | --- |
+| `app/layout.tsx` | `<html>`/`<head>`: metadata, fonts (Bodoni Moda + Jost), pre-paint theme script |
+| `app/page.tsx` | Renders the site shell |
+| `app/globals.css` | All site styles |
+| `components/SiteShell.tsx` | Header, navigation, search overlay, footer, enquiry drawer, lightbox, toasts |
+| `lib/site.ts` | Hash router and views (`#home`, `#collections`, `#c-<collection>`, `#p-<product>`, `#about`, `#process`, `#pine`, `#bleaching`, `#flocking`, `#contact`), enquiry list, configurator, search, theme toggle, scroll effects |
+| `lib/products.ts` | Product catalogue (172 products) |
+| `lib/types.ts` | Shared types |
+| `public/img/` | Product photos; `public/img/studio/` holds studio and facility photos |
 
-The original catalogue has been migrated into `src/data/products.json`, with its 235 WebP photographs in `public/images/`. The site includes collection browsing, search, product finish options, a saved enquiry list, contact details, and responsive layouts.
+## Editing content
 
-Enquiries are prepared in the browser for copying or sending through the visitor’s email app; the project does not include a server-side order or contact endpoint.
+- **Products:** edit `lib/products.ts`. Each product's `imgs` / `extra[].f` values are image names under `public/img/` (without `.webp`).
+- **Collections, hero slides, signature pieces:** `COLS`, `HERO` and `SIGNATURE` at the top of `lib/site.ts`.
+- **Customisation options (finishes, sticks, lengths, bunches):** the "customisation options" block in `lib/site.ts`.
+
+The visitor's enquiry list and light/dark preference are saved in the browser (`localStorage` keys `dfi-enquiry` and `dfi-theme`).
