@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+coverage
+.DS_Store
+*.tsbuildinfo
+Dried_Flower_International (8).html
