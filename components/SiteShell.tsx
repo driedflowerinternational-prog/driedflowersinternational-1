@@ -1,27 +1,24 @@
 "use client";
 
 import { useEffect } from "react";
-import { initSite } from "@/lib/site";
+import { usePathname, useRouter } from "next/navigation";
+import { initSite, onRoute } from "@/lib/site";
+import { fcolsHTML, menuColHTML, mnavHTML } from "@/lib/views";
 
 const WA_HREF =
   "https://wa.me/919330355214?text=Hello%20Dried%20Flower%20International%2C%20I%27d%20like%20to%20enquire%20about%20your%20products.";
 
 const removeSelf = (e: React.SyntheticEvent<HTMLImageElement>) => e.currentTarget.remove();
 
-/**
- * Static chrome of the site (header, overlays, footer). The page views are rendered
- * into <main id="app"> by the hash router in lib/site.ts, exactly as in the original build.
- */
-export default function SiteShell() {
-  useEffect(() => {
-    initSite();
-  }, []);
+/* The site chrome is split around each page's <main id="app">, which Next.js renders per route. */
 
+/** Header, mobile menu and search overlay. */
+export function SiteTop() {
   return (
     <>
       <header className="hdr" id="hdr">
         <div className="wrap">
-          <a className="brand" href="#home" aria-label="Dried Flower International — home">
+          <a className="brand" href="/" aria-label="Dried Flower International — home">
             <img src="/logo.png" alt="Dried Flower International logo" onError={removeSelf} />
             <span className="wm">
               <b>Dried Flower International</b>
@@ -29,22 +26,22 @@ export default function SiteShell() {
             </span>
           </a>
           <nav className="nav" aria-label="Main">
-            <a href="#p-blue-pine" data-r="p-blue-pine" className="sig">Blue Pine</a>
+            <a href="/products/blue-pine" data-r="p-blue-pine" className="sig">Blue Pine</a>
             <div className="dd">
               <button id="nav-col" aria-haspopup="true">Collections</button>
-              <div className="menu" id="menu-col"></div>
+              <div className="menu" id="menu-col" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: menuColHTML() }} />
             </div>
             <div className="dd">
               <button id="nav-cus" aria-haspopup="true">Customisation</button>
               <div className="menu">
-                <a href="#pine">Pine cones</a>
-                <a href="#bleaching">Bleaching &amp; Colouring</a>
-                <a href="#flocking">Flocking</a>
+                <a href="/customisation/pine-cones">Pine cones</a>
+                <a href="/customisation/bleaching-colouring">Bleaching &amp; Colouring</a>
+                <a href="/customisation/flocking">Flocking</a>
               </div>
             </div>
-            <a href="#process" data-r="process">Our Process</a>
-            <a href="#about" data-r="about">About</a>
-            <a href="#contact" data-r="contact">Contact</a>
+            <a href="/process" data-r="process">Our Process</a>
+            <a href="/about" data-r="about">About</a>
+            <a href="/contact" data-r="contact">Contact</a>
           </nav>
           <div className="tools">
             <button className="srchbtn" id="srchBtn" type="button" aria-label="Search products and pages" title="Search (press /)">
@@ -74,7 +71,7 @@ export default function SiteShell() {
         </div>
         <div className="prog" id="prog"></div>
       </header>
-      <nav className="mnav" id="mnav" aria-label="Mobile"></nav>
+      <nav className="mnav" id="mnav" aria-label="Mobile" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: mnavHTML() }} />
       <div className="so" id="so" role="dialog" aria-modal="true" aria-label="Search">
         <div className="in">
           <div className="bar">
@@ -88,9 +85,29 @@ export default function SiteShell() {
           </p>
         </div>
       </div>
+    </>
+  );
+}
 
-      <main id="app"></main>
+/** Footer, WhatsApp button, enquiry drawer, lightbox and toasts; also starts the client behaviour. */
+export function SiteBottom() {
+  const pathname = usePathname();
+  const router = useRouter();
 
+  useEffect(() => {
+    initSite({
+      push: (path) => router.push(path, { scroll: false }),
+      replace: (path) => router.replace(path, { scroll: false }),
+      prefetch: (path) => router.prefetch(path),
+    });
+  }, [router]);
+
+  useEffect(() => {
+    onRoute(pathname);
+  }, [pathname]);
+
+  return (
+    <>
       <footer className="ftr">
         <div className="wrap">
           <div className="big">
@@ -107,18 +124,18 @@ export default function SiteShell() {
             </div>
             <div>
               <h5>Collections</h5>
-              <ul id="fcols"></ul>
+              <ul id="fcols" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: fcolsHTML() }} />
             </div>
             <div>
               <h5>Company</h5>
               <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#process">Our Process</a></li>
-                <li><a href="#p-blue-pine">Blue Pine</a></li>
-                <li><a href="#pine">Pine cones</a></li>
-                <li><a href="#bleaching">Bleaching &amp; Colouring</a></li>
-                <li><a href="#flocking">Flocking</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/process">Our Process</a></li>
+                <li><a href="/products/blue-pine">Blue Pine</a></li>
+                <li><a href="/customisation/pine-cones">Pine cones</a></li>
+                <li><a href="/customisation/bleaching-colouring">Bleaching &amp; Colouring</a></li>
+                <li><a href="/customisation/flocking">Flocking</a></li>
+                <li><a href="/contact">Contact</a></li>
               </ul>
             </div>
             <div>
@@ -165,7 +182,7 @@ export default function SiteShell() {
         <div className="items" id="drawerItems"></div>
         <div className="foot">
           <p className="note">Add the pieces you&apos;re interested in, then send one enquiry for sizes, colours, packing and pricing.</p>
-          <a className="btn solid" href="#contact" id="drawerGo">
+          <a className="btn solid" href="/contact" id="drawerGo">
             Send enquiry <span className="arr">→</span>
           </a>
         </div>

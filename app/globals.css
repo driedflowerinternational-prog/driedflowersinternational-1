@@ -11,8 +11,8 @@
   --onaccent:#F6F5F1;
   --shade:rgba(26,28,23,.06);
   --logo-bg:transparent; /* light disc behind the logo in dark mode */
-  --display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --text:"Jost", "Futura", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --display:var(--font-bodoni), "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --text:var(--font-jost), "Jost", "Futura", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   --gut:max(20px, env(safe-area-inset-left, 0px));
   --gutR:max(20px, env(safe-area-inset-right, 0px));
   --maxw:1360px;
